@@ -33,15 +33,15 @@
     --dur-base: 0.4s;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* z-index 分层体系 */
+    /* z-index 分层体系（数值与原样式保持一致，仅给语义明确的元素套用） */
     --z-base: 1;
     --z-content: 10;
     --z-overlay: 100;
-    --z-dock: 360;
-    --z-lightbox: 1000;
-    --z-preface: 2000;
-    --z-ending: 6000;
-    --z-welcome: 10000;
+    --z-dock: 360;        /* 音乐控件 .music-dock */
+    --z-preface: 1000;    /* 前记 .preface */
+    --z-ending: 2000;     /* 结尾动画 .ending-animation */
+    --z-lastmeet: 6000;   /* 最后一面 .last-meet-page */
+    --z-welcome: 10000;   /* 欢迎页 .welcome-page */
 }
 
 /* ========== 1) 基础与布局 ========== */
@@ -69,7 +69,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 10000;
+    z-index: var(--z-welcome);
     opacity: 1;
     transition: opacity 1s ease;
 }
@@ -125,7 +125,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: var(--z-preface);
     animation: fadeIn 1.5s ease;
 }
 
@@ -2261,7 +2261,7 @@ body {
     left: 0;
     width: 100%;
     height: 100vh;
-    z-index: 2000;
+    z-index: var(--z-ending);
     display: none;
     background: var(--grad-brand);
 }
@@ -3793,7 +3793,7 @@ body {
     width: 100vw;
     height: 100vh;
     background: #000;
-    z-index: 6000;
+    z-index: var(--z-lastmeet);
     display: none;
     opacity: 0;
     flex-direction: column;

@@ -208,7 +208,7 @@ body.lightbox-open .preface {
     position: fixed;
     left: 22px;
     bottom: max(22px, env(safe-area-inset-bottom));
-    z-index: 360;
+    z-index: var(--z-dock);
     display: flex;
     align-items: center;
     gap: 10px;
