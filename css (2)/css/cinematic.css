@@ -1,0 +1,940 @@
+/* =====================================================================
+   cinematic.css —— 电影级氛围升级层（独立文件，覆盖在原样式之上）
+   原则：
+     · 不修改原 style.css 已有规则；只通过新增类/容器叠加效果
+     · 所有动画基于 transform / opacity，避免重排
+     · 自动响应式，避免破坏原布局
+   层级约定：
+     1   背景星河/光斑（welcome 内）
+     50  全局光斑漂浮 .cine-bokeh
+     60  全局胶片颗粒  .cine-grain
+     70  全局暗角     .cine-vignette
+     800 翻页闪光     .cine-flash
+     9000 章节过场屏  .chapter-overlay
+   ===================================================================== */
+
+/* ========== 1. 全局氛围层（默认开启） ========== */
+
+/* 暗角 —— 让画面四周轻微变暗，把视觉引导到中心 */
+.cine-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 70;
+    background: radial-gradient(ellipse at center,
+            rgba(0, 0, 0, 0) 40%,
+            rgba(0, 0, 0, 0.28) 78%,
+            rgba(0, 0, 0, 0.6) 100%);
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+}
+
+/* 胶片颗粒 —— 细微的噪点，让画面有"胶片冲洗"质感 */
+.cine-grain {
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 240px 240px;
+    animation: cineGrain 1.2s steps(6) infinite;
+}
+
+@keyframes cineGrain {
+    0% { transform: translate(0, 0) }
+    20% { transform: translate(-3%, 2%) }
+    40% { transform: translate(2%, -3%) }
+    60% { transform: translate(-1%, 1%) }
+    80% { transform: translate(1%, 2%) }
+    100% { transform: translate(0, 0) }
+}
+
+/* 光斑漂浮 —— 慢速 bokeh 圆斑，营造柔焦氛围 */
+.cine-bokeh {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+    mix-blend-mode: screen;
+    opacity: 0.55;
+}
+
+.cine-bokeh-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(255, 220, 230, 0.85) 0%,
+            rgba(255, 180, 210, 0.35) 45%,
+            rgba(255, 200, 220, 0) 75%);
+    filter: blur(8px);
+    will-change: transform, opacity;
+    animation: cineBokehFloat var(--dur, 22s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes cineBokehFloat {
+    0%   { transform: translate3d(var(--x0, 0), var(--y0, 0), 0) scale(0.9); opacity: 0; }
+    15%  { opacity: var(--maxOpacity, 0.65); }
+    50%  { transform: translate3d(var(--x1, 0), var(--y1, 0), 0) scale(1.15); opacity: var(--maxOpacity, 0.65); }
+    85%  { opacity: var(--maxOpacity, 0.5); }
+    100% { transform: translate3d(var(--x2, 0), var(--y2, 0), 0) scale(0.95); opacity: 0; }
+}
+
+/* 全屏翻页闪光层 —— 翻页时极短的提亮 + 暗 */
+.cine-flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 800;
+    background: radial-gradient(circle at center,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.6) 25%,
+            rgba(255, 255, 255, 0) 70%);
+    opacity: 0;
+    will-change: opacity;
+}
+
+.cine-flash.flashing {
+    animation: cineFlash 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cineFlash {
+    0%   { opacity: 0; }
+    18%  { opacity: 0.55; }
+    100% { opacity: 0; }
+}
+
+/* 给 body 一个暗色调底色（保留原 background，但叠加电影感） */
+body.cine-ready::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 65;
+    background: linear-gradient(180deg,
+            rgba(20, 12, 30, 0.18) 0%,
+            rgba(0, 0, 0, 0) 18%,
+            rgba(0, 0, 0, 0) 82%,
+            rgba(20, 12, 30, 0.22) 100%);
+}
+
+/* ========== 2. 欢迎页升级 —— 深空 / 诗意标题 / 仪式感 ========== */
+
+/* 升级版欢迎页：覆盖原渐变为深空黑 + 微紫调 + 列式布局 */
+.welcome-page.cine-welcome {
+    background: radial-gradient(ellipse at 50% 35%,
+            #2a1f4d 0%,
+            #15102a 35%,
+            #07050f 75%) !important;
+    flex-direction: column !important;
+    gap: clamp(28px, 5vh, 60px);
+    overflow: hidden;
+}
+
+/* 星河画布（cinematic.js 创建） */
+.cine-starfield {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 银河光带（柔和倾斜光束） */
+.cine-galaxy {
+    position: absolute;
+    inset: -10% -20%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 60% 30% at 50% 50%,
+            rgba(255, 200, 220, 0.18) 0%,
+            rgba(120, 80, 180, 0.10) 35%,
+            transparent 70%),
+        radial-gradient(ellipse 80% 24% at 50% 50%,
+            rgba(180, 140, 230, 0.18) 0%,
+            transparent 65%);
+    transform: rotate(-18deg);
+    filter: blur(40px);
+    opacity: 0.85;
+    animation: cineGalaxyDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes cineGalaxyDrift {
+    0%   { transform: rotate(-18deg) translateX(-2%); opacity: 0.7; }
+    100% { transform: rotate(-14deg) translateX(2%);  opacity: 1; }
+}
+
+/* 诗意主标题区域 */
+.cine-hero {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(18px, 2.6vw, 36px);
+    padding: 0 24px;
+    text-align: center;
+    pointer-events: none; /* 让按钮在下层依旧可点击；按钮也会被升级 */
+    color: #fff;
+    user-select: none;
+}
+
+/* 顶端章节小标 */
+.cine-hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(12px, 1.4vw, 16px);
+    letter-spacing: 8px;
+    color: rgba(255, 235, 240, 0.7);
+    font-weight: 300;
+    opacity: 0;
+    animation: cineFadeUp 1.6s ease 0.4s forwards;
+}
+
+.cine-hero-tag::before,
+.cine-hero-tag::after {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 220, 230, 0.7), transparent);
+}
+
+/* 大标题 —— 是我们的故事 还是我的回忆 */
+.cine-hero-title {
+    font-family: 'STKaiti', 'KaiTi', '楷体', 'PingFang SC', serif;
+    font-size: clamp(36px, 6.2vw, 92px);
+    font-weight: 400;
+    letter-spacing: clamp(8px, 1vw, 18px);
+    line-height: 1.4;
+    margin: 0;
+    color: #fff;
+    opacity: 0;
+    animation: cineHeroIn 2s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards,
+               cineTitleGlow 4.2s ease-in-out 3s infinite;
+    text-shadow:
+        0 0 18px rgba(255, 220, 235, 0.45),
+        0 0 56px rgba(255, 150, 200, 0.28),
+        0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
+.cine-hero-title .cine-hero-line {
+    display: block;
+}
+
+/* 第二行用更细的笔触感 */
+.cine-hero-title .cine-hero-line-2 {
+    font-size: 0.9em;
+    color: rgba(255, 235, 245, 0.95);
+    margin-top: 0.3em;
+}
+
+/* 中间装饰分隔线 */
+.cine-hero-divider {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 230, 240, 0.85), transparent);
+    margin: 6px auto 4px;
+    animation: cineDividerExpand 1.6s ease 1.6s forwards;
+}
+
+@keyframes cineDividerExpand {
+    to { width: clamp(160px, 24vw, 360px); }
+}
+
+/* 副标题 */
+.cine-hero-subtitle {
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+    font-size: clamp(14px, 1.8vw, 22px);
+    color: rgba(255, 230, 240, 0.78);
+    letter-spacing: 6px;
+    font-weight: 300;
+    opacity: 0;
+    animation: cineFadeUp 1.6s ease 2s forwards;
+}
+
+/* 诗句 */
+.cine-hero-quote {
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+    font-size: clamp(13px, 1.5vw, 18px);
+    color: rgba(255, 220, 235, 0.55);
+    letter-spacing: 4px;
+    line-height: 1.9;
+    font-style: italic;
+    margin-top: 6px;
+    opacity: 0;
+    animation: cineFadeUp 1.8s ease 2.6s forwards;
+}
+
+/* 底部"按下回车继续"提示 */
+.cine-hero-hint {
+    position: absolute;
+    bottom: clamp(28px, 5vh, 60px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(11px, 1.2vw, 13px);
+    letter-spacing: 6px;
+    color: rgba(255, 235, 240, 0.55);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 5;
+    animation: cineFadeUp 1.4s ease 3.4s forwards,
+               cineHintPulse 2.8s ease-in-out 4.5s infinite;
+}
+
+.cine-hero-hint .cine-hint-key {
+    display: inline-block;
+    padding: 2px 8px;
+    margin: 0 6px;
+    border: 1px solid rgba(255, 235, 240, 0.4);
+    border-radius: 4px;
+    letter-spacing: 1px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+@keyframes cineFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cineHeroIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(8px); letter-spacing: 6px; }
+    to   { opacity: 1; transform: translateY(0) scale(1);       filter: blur(0);   letter-spacing: clamp(8px, 1vw, 18px); }
+}
+
+@keyframes cineTitleGlow {
+    0%, 100% { text-shadow: 0 0 18px rgba(255, 220, 235, 0.45), 0 0 56px rgba(255, 150, 200, 0.28), 0 8px 30px rgba(0, 0, 0, 0.55); }
+    50%      { text-shadow: 0 0 30px rgba(255, 220, 235, 0.7),  0 0 110px rgba(255, 150, 200, 0.55), 0 8px 30px rgba(0, 0, 0, 0.55); }
+}
+
+@keyframes cineHintPulse {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 0.95; }
+}
+
+/* 升级版"开启回忆"按钮 —— 在原 .welcome-btn 基础上叠加(类名共存) */
+.welcome-btn.cine-cta {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    padding: 16px 56px;
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+    font-size: clamp(16px, 2vw, 22px);
+    letter-spacing: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255, 200, 220, 0.18), rgba(120, 80, 180, 0.18));
+    border: 1px solid rgba(255, 220, 235, 0.55);
+    border-radius: 999px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 8px 32px rgba(120, 80, 180, 0.25),
+        0 0 60px rgba(255, 180, 210, 0.18) inset;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, letter-spacing .5s ease, color .4s ease;
+    opacity: 0;
+    animation: cineFadeUp 1.4s ease 3s forwards;
+}
+
+.welcome-btn.cine-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: conic-gradient(from 0deg,
+            transparent 0%,
+            rgba(255, 200, 220, 0.55) 25%,
+            transparent 50%,
+            rgba(180, 140, 230, 0.55) 75%,
+            transparent 100%);
+    opacity: 0;
+    animation: cineCtaRing 6s linear infinite;
+    transition: opacity .4s ease;
+    z-index: -1;
+    filter: blur(6px);
+}
+
+.welcome-btn.cine-cta:hover {
+    transform: translateY(-4px) scale(1.03);
+    color: #fff;
+    box-shadow:
+        0 14px 40px rgba(120, 80, 180, 0.45),
+        0 0 80px rgba(255, 180, 210, 0.4) inset;
+    letter-spacing: 14px;
+}
+
+.welcome-btn.cine-cta:hover::before {
+    opacity: 1;
+}
+
+@keyframes cineCtaRing {
+    to { transform: rotate(360deg); }
+}
+
+/* 让原欢迎页中的 hearts 容器在升级模式下也保留 */
+.welcome-page.cine-welcome .welcome-hearts {
+    z-index: 2;
+    mix-blend-mode: screen;
+    opacity: 0.85;
+}
+
+/* ========== 3. 前记页升级 —— 胶片感、章节副标题、文字呼吸 ========== */
+
+.preface.cine-preface {
+    background: radial-gradient(ellipse at 50% 30%,
+            #2c2241 0%,
+            #1a1430 45%,
+            #07050f 100%) !important;
+}
+
+/* 章节副标题（注入到 preface 顶部） */
+.cine-preface-tag {
+    position: absolute;
+    top: clamp(28px, 5vh, 60px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+    font-size: clamp(12px, 1.4vw, 15px);
+    letter-spacing: 10px;
+    color: rgba(255, 235, 240, 0.7);
+    font-weight: 300;
+    z-index: 12;
+    opacity: 0;
+    animation: cineFadeUp 1.4s ease 0.4s forwards;
+}
+
+.cine-preface-tag::before,
+.cine-preface-tag::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 220, 230, 0.6), transparent);
+}
+
+/* 前记标题增强光晕 */
+.preface.cine-preface .preface-title {
+    text-shadow:
+        0 0 20px rgba(255, 220, 235, 0.45),
+        0 0 60px rgba(255, 150, 200, 0.28),
+        0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* "前记"四字加入呼吸 */
+.preface.cine-preface .preface-title {
+    animation: fadeInUp 1.2s ease 0.3s forwards, cineTitleGlow 4.2s ease-in-out 4s infinite;
+}
+
+/* 高亮句加柔光 */
+.preface.cine-preface .preface-text p.highlight,
+.preface.cine-preface .preface-text p.final {
+    text-shadow: 0 0 22px rgba(255, 220, 235, 0.45), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* 进入按钮升级 */
+.preface.cine-preface .enter-btn {
+    background: linear-gradient(135deg, rgba(255, 200, 220, 0.18), rgba(120, 80, 180, 0.18));
+    border: 1px solid rgba(255, 220, 235, 0.6);
+    box-shadow:
+        0 8px 30px rgba(120, 80, 180, 0.3),
+        0 0 60px rgba(255, 180, 210, 0.2) inset;
+    backdrop-filter: blur(10px);
+}
+
+/* ========== 4. 章节过场屏 ========== */
+
+.chapter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: radial-gradient(ellipse at 50% 50%,
+            #1a1230 0%,
+            #0a0717 55%,
+            #000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 28px);
+    color: #fff;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s ease, visibility 0s 1.2s;
+    overflow: hidden;
+}
+
+.chapter-overlay.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1.2s ease, visibility 0s 0s;
+    pointer-events: auto;
+}
+
+/* 装饰光斑层（章节屏专属） */
+.chapter-overlay::before,
+.chapter-overlay::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    opacity: 0;
+    transition: opacity 1.6s ease;
+}
+
+.chapter-overlay::before {
+    top: 10%;
+    left: 8%;
+    width: 38vmin;
+    height: 38vmin;
+    background: radial-gradient(circle, rgba(255, 180, 210, 0.45), transparent 60%);
+}
+
+.chapter-overlay::after {
+    bottom: 8%;
+    right: 8%;
+    width: 42vmin;
+    height: 42vmin;
+    background: radial-gradient(circle, rgba(140, 110, 220, 0.42), transparent 60%);
+}
+
+.chapter-overlay.show::before,
+.chapter-overlay.show::after {
+    opacity: 1;
+}
+
+/* 罗马数字 / Chapter 标记 */
+.chapter-overlay-roman {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: clamp(14px, 1.8vw, 20px);
+    letter-spacing: 14px;
+    color: rgba(255, 230, 240, 0.7);
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.chapter-overlay.show .chapter-overlay-roman {
+    animation: cineFadeUp 1.2s ease 0.3s forwards;
+}
+
+/* 大年份 */
+.chapter-overlay-year {
+    font-family: 'Georgia', 'Times New Roman', 'STSong', serif;
+    font-size: clamp(96px, 18vw, 240px);
+    font-weight: 200;
+    letter-spacing: clamp(8px, 1.5vw, 22px);
+    line-height: 1;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+    filter: blur(10px);
+    text-shadow:
+        0 0 20px rgba(255, 220, 235, 0.45),
+        0 0 80px rgba(255, 150, 200, 0.3),
+        0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.chapter-overlay.show .chapter-overlay-year {
+    animation: cineYearIn 2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards,
+               cineYearFloat 6s ease-in-out 2.6s infinite;
+}
+
+@keyframes cineYearIn {
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes cineYearFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-6px) scale(1.012); }
+}
+
+/* 横线 */
+.chapter-overlay-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 230, 240, 0.7), transparent);
+}
+
+.chapter-overlay.show .chapter-overlay-line {
+    animation: cineLineExpand 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s forwards;
+}
+
+@keyframes cineLineExpand {
+    to { width: clamp(180px, 28vw, 420px); }
+}
+
+/* 副标题（中文诗意句） */
+.chapter-overlay-subtitle {
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+    font-size: clamp(16px, 2.4vw, 28px);
+    letter-spacing: clamp(4px, 0.6vw, 10px);
+    color: rgba(255, 235, 245, 0.92);
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(20px);
+    text-shadow: 0 0 18px rgba(255, 200, 220, 0.4);
+}
+
+.chapter-overlay.show .chapter-overlay-subtitle {
+    animation: cineFadeUp 1.4s ease 1.7s forwards;
+}
+
+/* 诗句 / 注解 */
+.chapter-overlay-poem {
+    font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+    font-size: clamp(13px, 1.6vw, 18px);
+    letter-spacing: 4px;
+    color: rgba(255, 220, 235, 0.55);
+    font-style: italic;
+    line-height: 2;
+    margin-top: 6px;
+    opacity: 0;
+}
+
+.chapter-overlay.show .chapter-overlay-poem {
+    animation: cineFadeUp 1.4s ease 2.2s forwards;
+}
+
+/* 离场动效 */
+.chapter-overlay.leaving {
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+
+.chapter-overlay.leaving .chapter-overlay-year,
+.chapter-overlay.leaving .chapter-overlay-subtitle,
+.chapter-overlay.leaving .chapter-overlay-roman,
+.chapter-overlay.leaving .chapter-overlay-poem {
+    transform: translateY(-20px);
+    filter: blur(12px);
+    transition: transform 1.4s ease, filter 1.4s ease;
+}
+
+/* ========== 5. 关键页面 —— 长镜头进入 / 光晕呼吸 / 心跳节奏 ========== */
+
+/* 仅作用于通过 JS 标记的关键页 */
+.page.cine-pivotal .page-date {
+    position: relative;
+    text-shadow:
+        0 0 18px rgba(255, 220, 235, 0.55),
+        0 0 50px rgba(255, 150, 200, 0.35),
+        0 4px 16px rgba(0, 0, 0, 0.45);
+    animation: cinePivotalDateGlow 4.6s ease-in-out infinite;
+}
+
+@keyframes cinePivotalDateGlow {
+    0%, 100% { text-shadow: 0 0 18px rgba(255, 220, 235, 0.45), 0 0 50px rgba(255, 150, 200, 0.25), 0 4px 16px rgba(0, 0, 0, 0.45); }
+    50%      { text-shadow: 0 0 32px rgba(255, 220, 235, 0.85), 0 0 100px rgba(255, 150, 200, 0.55), 0 4px 16px rgba(0, 0, 0, 0.45); }
+}
+
+/* 关键页文字呼吸光晕（仅在显示后) */
+.page.cine-pivotal .text-content p {
+    text-shadow: 0 0 10px rgba(255, 230, 240, 0.32), 0 2px 10px rgba(0, 0, 0, 0.35);
+    animation: cinePivotalTextBreath 6s ease-in-out infinite;
+}
+
+@keyframes cinePivotalTextBreath {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 230, 240, 0.28), 0 2px 10px rgba(0, 0, 0, 0.35); }
+    50%      { text-shadow: 0 0 22px rgba(255, 230, 240, 0.55), 0 2px 14px rgba(0, 0, 0, 0.4); }
+}
+
+/* 关键页图片柔光边 + 缓慢推近 */
+.page.cine-pivotal .image-wrapper img,
+.page.cine-pivotal .image-wrapper video {
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(255, 200, 220, 0.18);
+}
+
+.page.cine-pivotal.active .image-wrapper img,
+.page.cine-pivotal.active .image-wrapper video {
+    animation: cinePivotalImage 16s ease-in-out infinite;
+}
+
+@keyframes cinePivotalImage {
+    0%   { transform: scale(1) translateY(0); }
+    50%  { transform: scale(1.025) translateY(-4px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* 关键页边缘加柔晕角标——只在 active 时短暂显示 */
+.page.cine-pivotal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 50%,
+            transparent 55%,
+            rgba(255, 180, 210, 0.06) 80%,
+            rgba(120, 80, 180, 0.18) 100%);
+    opacity: 0;
+    transition: opacity 1.6s ease;
+    z-index: 1;
+}
+
+.page.cine-pivotal.active::before {
+    opacity: 1;
+}
+
+/* ========== 6. 结尾"我想你了" —— 心跳节奏 + 光丝 + 心形粒子 ========== */
+
+/* 心跳脉动叠加在原 popIn 之上：需要使用 JS 添加类 .cine-heartbeat 到 .final-chars */
+.final-chars.cine-heartbeat .final-char {
+    animation: popIn 0.8s ease forwards, cineHeartbeat 1.5s ease-in-out infinite;
+}
+
+.final-chars.cine-heartbeat .final-char:nth-child(1) { animation-delay: 0.2s, 1.3s; }
+.final-chars.cine-heartbeat .final-char:nth-child(2) { animation-delay: 0.6s, 1.4s; }
+.final-chars.cine-heartbeat .final-char:nth-child(3) { animation-delay: 1.0s, 1.5s; }
+.final-chars.cine-heartbeat .final-char:nth-child(4) { animation-delay: 1.4s, 1.6s; }
+
+@keyframes cineHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow:
+            0 0 30px rgba(255, 255, 255, 0.5),
+            0 0 60px rgba(255, 107, 157, 0.6),
+            0 0 110px rgba(255, 107, 157, 0.4);
+    }
+    18% {
+        transform: scale(1.06);
+        text-shadow:
+            0 0 50px rgba(255, 255, 255, 0.95),
+            0 0 100px rgba(255, 107, 157, 0.95),
+            0 0 200px rgba(255, 107, 157, 0.7);
+    }
+    32% {
+        transform: scale(0.97);
+    }
+    46% {
+        transform: scale(1.03);
+        text-shadow:
+            0 0 40px rgba(255, 255, 255, 0.7),
+            0 0 80px rgba(255, 107, 157, 0.7),
+            0 0 160px rgba(255, 107, 157, 0.5);
+    }
+    60% {
+        transform: scale(0.99);
+    }
+}
+
+/* 光丝 SVG 容器（在 final-chars 之后由 JS 注入） */
+.cine-heart-thread {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: visible;
+}
+
+.cine-heart-thread path {
+    fill: none;
+    stroke: url(#cineThreadGradient);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(255, 180, 210, 0.7));
+    animation: cineThreadDraw 2.4s ease 1.6s forwards;
+}
+
+@keyframes cineThreadDraw {
+    0%   { stroke-dashoffset: 600; opacity: 0; }
+    20%  { opacity: 1; }
+    100% { stroke-dashoffset: 0;   opacity: 0.85; }
+}
+
+/* 心形粒子 canvas */
+.cine-heart-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.cine-heart-particles.active {
+    opacity: 1;
+}
+
+/* ========== 7. 翻页时的电影闪光（fly-in / fly-out） ========== */
+/* 已在第 1 节定义 .cine-flash —— 这里追加内容方向变体 */
+
+/* 给当前 active 页的图片一个柔光接缝 */
+.page.active .image-wrapper {
+    transition: filter 1s ease;
+}
+
+.page.active .image-wrapper:hover {
+    filter: brightness(1.04);
+}
+
+/* ========== 8. memory-archive 升级（最终回忆海） ========== */
+
+/* 标题更具张力 */
+.memory-archive-page .memory-title-part.memory-focus-part {
+    text-shadow:
+        0 0 22px rgba(255, 220, 235, 0.65),
+        0 0 70px rgba(255, 150, 200, 0.4),
+        0 8px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* 给图片项加入"翻找老照片"的轻微抖动+柔光 */
+.memory-archive-gallery .memory-archive-item,
+.memory-archive-gallery > * {
+    transition: transform 0.7s cubic-bezier(.2, .9, .3, 1.1), box-shadow 0.7s ease, filter 0.7s ease;
+}
+
+.memory-archive-gallery > *:hover {
+    transform: translateY(-6px) scale(1.04) rotate(-0.6deg);
+    box-shadow: 0 18px 50px rgba(255, 200, 220, 0.25), 0 0 40px rgba(255, 150, 200, 0.18);
+    filter: brightness(1.06) saturate(1.1);
+    z-index: 5;
+}
+
+/* 心情标签（注入到每张图上） */
+.memory-mood-tag {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    padding: 4px 12px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 220, 235, 0.35);
+    opacity: 0;
+    transition: opacity .4s ease, transform .5s cubic-bezier(.2,.9,.3,1.1);
+    pointer-events: none;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.memory-archive-gallery > *:hover .memory-mood-tag {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 回忆海星点画布 */
+.cine-archive-stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.memory-archive-page.show ~ .cine-archive-stars,
+.memory-archive-page.show .cine-archive-stars {
+    opacity: 0.8;
+}
+
+/* ========== 9. 翻页"过场闪光"在重要节点（年份切换）配合 ========== */
+.cine-flash.flashing.cine-flash-year {
+    animation: cineFlashYear 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cineFlashYear {
+    0%   { opacity: 0; }
+    10%  { opacity: 0.9; }
+    40%  { opacity: 0.45; }
+    100% { opacity: 0; }
+}
+
+/* ========== 10. 让原欢迎按钮文字也升级（cinematic.js 改写文字时统一字号）  ========== */
+.welcome-btn.cine-cta span.cine-cta-arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.4s ease;
+}
+
+.welcome-btn.cine-cta:hover span.cine-cta-arrow {
+    transform: translateX(8px);
+}
+
+/* ========== 11. 结尾大字"我想你了"专属垂直心形粒子背景模糊 ========== */
+.final-message.cine-final-active {
+    background: radial-gradient(ellipse at 50% 35%,
+            #1a1230 0%,
+            #08050f 60%,
+            #000 100%) !important;
+}
+
+.final-message.cine-final-active::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%,
+            rgba(255, 107, 157, 0.18) 0%,
+            transparent 50%);
+    pointer-events: none;
+    animation: cineFinalBgPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes cineFinalBgPulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.08); }
+}
+
+/* ========== 12. 响应式调整 ========== */
+@media (max-width: 768px) {
+    .cine-grain { opacity: 0.12; }
+    .cine-bokeh-dot { filter: blur(6px); }
+    .cine-vignette { opacity: 0.7; }
+
+    .cine-hero-tag,
+    .cine-preface-tag {
+        letter-spacing: 5px;
+    }
+
+    .cine-hero-title {
+        letter-spacing: 4px;
+    }
+
+    .cine-hero-hint {
+        letter-spacing: 4px;
+    }
+
+    .chapter-overlay-roman {
+        letter-spacing: 8px;
+    }
+
+    .welcome-btn.cine-cta {
+        letter-spacing: 6px;
+        padding: 14px 36px;
+    }
+}
+
+/* 用户偏好降低动画时关闭呼吸 */
+@media (prefers-reduced-motion: reduce) {
+    .cine-grain,
+    .cine-bokeh-dot,
+    .cine-galaxy,
+    .page.cine-pivotal::before,
+    .page.cine-pivotal .page-date,
+    .page.cine-pivotal .text-content p,
+    .page.cine-pivotal.active .image-wrapper img,
+    .page.cine-pivotal.active .image-wrapper video,
+    .final-chars.cine-heartbeat .final-char {
+        animation: none !important;
+    }
+}

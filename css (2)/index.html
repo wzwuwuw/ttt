@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>是我们的故事 还是我的回忆</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cinematic.css">
+    <link rel="stylesheet" href="css/performance.css">
+    <link rel="stylesheet" href="css/visual-enhancements.css">
+</head>
+
+<body>
+    <!-- 欢迎页面 -->
+    <div class="welcome-page" id="welcomePage">
+        <button class="welcome-btn" id="welcomeBtn">点我</button>
+    </div>
+
+    <!-- 前记页面 -->
+    <div class="preface" id="preface" style="display: none;">
+        <div class="preface-content">
+            <h1 class="preface-title">前 记</h1>
+            <div class="preface-divider"></div>
+            <div class="preface-text">
+                <p class="highlight">我很久之前就想做一个有关我们回忆的回忆录</p>
+                <p>拖了很久</p>
+                <p>现在我在慢慢动手啦</p>
+                <p>我开始慢慢整理那些属于我们的故事啦</p>
+                <p>也许写出来的东西很长</p>
+                <p>或者有些笨拙</p>
+                <p>不一定是你想象中的样子</p>
+                <p class="emphasis">但我最想告诉你的是</p>
+                <p class="highlight">关于我们的一切</p>
+                <p>那些大大小小的瞬间、点点滴滴</p>
+                <p>都好好地记在我心里</p>
+                <p>从未忘记</p>
+                <p class="final">我会一直，一直记得</p>
+                <p class="note">（有点肉麻 嘻嘻）</p>
+
+            </div>
+            <button class="enter-btn" id="enterBtn">
+                <span>进入</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <!-- 温馨提示 -->
+        <div class="tips-bubble" id="tipsBubble">
+            <div class="tips-avatar">👋</div>
+            <div class="tips-message">
+                <p>单击图片放大</p>
+                <p>双击视频全屏</p>
+            </div>
+            <button class="tips-close-btn" id="tipsClose">×</button>
+        </div>
+
+        <!-- 第1页：美好的回忆 -->
+        <div class="page active" data-page-id="1">
+            <div class="page-date">2022年03月30日</div>
+            <div class="image-wrapper">
+                <img fetchpriority="high" decoding="async" loading="eager" src="img/2022.3.30.jpg" alt="美好的回忆">
+            </div>
+            <div class="text-content">
+                <p>我还记得这张图片 当时你说给我回去才能看 还贴上了你的名字 当时我真的心脏砰砰跳 但是你说 "你不会真信了吧" 我写着玩的而已 当时还很伤心的</p>
+            </div>
+        </div>
+
+        <!-- 第2页：分开的日子 -->
+        <div class="page" data-page-id="2">
+            <div class="page-date">2022年03月31日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2020.3.31.jpg" alt="没有你的风景">
+            </div>
+            <div class="text-content">
+                <p>当时是你生病 我问你病好了有什么愿望 你说了这个 我记得当时你有个视频文案就是 等病好了就去表白 我还在想是谁 (你还叫我小王卓 哈哈哈哈哈 喜欢)</p>
+            </div>
+        </div>
+
+        <!-- 第3页：4月1日 -->
+        <div class="page" data-page-id="3">
+            <div class="page-date">2022年04月01日</div>
+            <div class="image-wrapper" id="videoWrapper4">
+                <video id="video4" src="img/2022.4.1.mp4" loop playsinline preload="metadata"></video>
+                <div class="play-indicator"></div>
+            </div>
+            <div class="text-content">
+                <p>这一天是你病好的差不多了 要回学校 你说让刘辉明去接你(当时很伤心的 虽然你让我去接我可能也不会去 因为我害羞 （｡ò ∀ ó｡）) 然后我和他说好了 你又说你到学校了</p>
+            </div>
+        </div>
+
+        <!-- 第4页：无尽的思念 -->
+        <div class="page" data-page-id="4">
+            <div class="page-date">2022年04月8日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2022.4.8.jpg" alt="通往思念的路">
+            </div>
+            <div class="text-content">
+                <p>你确实很聪明绝顶 但是 你应该不知道当时我喜欢的就是你。</p>
+            </div>
+        </div>
+
+        <!-- 第5页：内心的独白 -->
+        <div class="page" data-page-id="5">
+            <div class="page-date">2024年04月11日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2022.4.11.jpg" alt="不变的真心">
+            </div>
+            <div class="text-content">
+                <p>我记得当时是晚自习 这是你在我手上画的 可能也是你的手第一次碰到我的手 其实我当时根本就睡不着 我很喜欢你碰我 </p>
+            </div>
+        </div>
+
+        <!-- 第6页：未来的邀请 -->
+        <div class="page" data-page-id="6">
+            <div class="page-date">2022年04月14日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.14 1.jpg" alt="美好时光1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.14 2.jpg" alt="美好时光2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.14 3.jpg" alt="美好时光3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>我很喜欢和你打游戏 你说你很喜欢有人对你说好不好 于是我装模作样的学起来 你说咿呀咿呀 我真的觉得你好可爱 </p>
+            </div>
+        </div>
+
+        <!-- 第7页 -->
+        <div class="page" data-page-id="7">
+            <div class="page-date">2022年04月15日 晚上20:49</div>
+            <div class="page-content-wrapper">
+                <div class="image-gallery-two">
+                    <div class="image-wrapper">
+                        <img decoding="async" loading="lazy" src="img/2022.4.15.jpg" alt="在一起的第一天1">
+                    </div>
+                    <div class="image-wrapper">
+                        <img decoding="async" loading="lazy" src="img/2022.4.15 2.jpg" alt="在一起的第一天2">
+                    </div>
+                </div>
+                <div class="couple-avatar-section">
+                    <div class="couple-avatars">
+                        <div class="image-wrapper">
+                            <img decoding="async" loading="lazy" src="img/2022.4.15 3.jpg" alt="情头1">
+                        </div>
+                        <div class="image-wrapper">
+                            <img decoding="async" loading="lazy" src="img/2022.4.15 4.jpg" alt="情头2">
+                        </div>
+                    </div>
+                    <div class="avatar-text">
+                        <p>这是我们的第一个情头</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-content">
+                <p>我们在一起的第一天 我觉得我跟做梦一样 当时好像是叶说我们的头像是怎么回事 回去之后你又说要我换头像 说怕别人误会 然后你又学我说话 说 如果 我是认真的呢 我等这句话好久了
+                    不过我觉得应该是我来说这句话</p>
+            </div>
+        </div>
+
+        <!-- 第8页 -->
+        <div class="page" data-page-id="8">
+            <div class="page-date">2022年04月17日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.17.jpg" alt="美好时光1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.17 1.jpg" alt="美好时光2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.17 2.jpg" alt="美好时光3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这是我们第一次的官宣 受到了很多人的祝福 我很喜欢 也很喜欢你！！</p>
+            </div>
+        </div>
+
+        <!-- 第9页 -->
+        <div class="page" data-page-id="9">
+            <div class="page-date">2022年04月21日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper" id="videoWrapper2">
+                    <video id="video2" src="img/2022.4.21.mp4" loop playsinline preload="metadata"></video>
+                    <div class="play-indicator"></div>
+                </div>
+                <div class="image-wrapper" id="videoWrapper3">
+                    <video id="video3" src="img/2022.4.21 1.mp4" loop playsinline preload="metadata"></video>
+                    <div class="play-indicator"></div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.4.21 2.jpg" alt="美好时光">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这张图片是你去东站跑步和时娇拍的 我那张是张美琪给我拍的 也是你给我剪辑的视频</p>
+            </div>
+        </div>
+
+        <!-- 第10页 -->
+        <div class="page" data-page-id="10">
+            <div class="page-date">2022年04月22日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2022.4.22.jpg" alt="思念">
+            </div>
+            <div class="text-content">
+                <p>上课偷偷牵手 很刺激 那个缝隙特别窄 磕的我手挺痛的 但是和你牵着就忘记痛啦 </p>
+            </div>
+        </div>
+
+        <!-- 第11页 -->
+        <div class="page" data-page-id="11">
+            <div class="page-date">2022年05月20日</div>
+            <div class="text-content">
+                <p>中间一段时间 很多图片都没有啦 但是我记得5.20号给你送的礼物 特别的。。 送了一个爱心型巧克力还有特别多别的吃的 他们都说我送的太土了(于是我一上午都躺在桌子上没动) 只有你说你很喜欢 这样就值了
+                </p>
+            </div>
+        </div>
+
+        <!-- 第12页 -->
+        <div class="page" data-page-id="12">
+            <div class="page-date">2022年05月22日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.5.22.jpg" alt="5月22日1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.5.22 1.jpg" alt="5月22日2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.5.22 2.jpg" alt="5月22日3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这是你给我缝的衣服 嘿嘿 很喜欢穿 但是不知道被我妈丢哪去了 现在找不到咯 而且我QQ空间的文案特别好玩 你看你的评论 哈哈哈哈哈哈</p>
+            </div>
+        </div>
+
+        <!-- 第13页 -->
+        <div class="page" data-page-id="13">
+            <div class="page-date">2022年05月24日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2022.5.24.jpg" alt="幸福">
+            </div>
+            <div class="text-content">
+                <p>这是我爷爷去世 我回老家的时候拍给你的 现在回想起来还是很伤心 </p>
+            </div>
+        </div>
+
+        <!-- 第14页 -->
+        <div class="page" data-page-id="14">
+            <div class="page-date">2022年08月21日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.8.21 4.jpg" alt="表情包1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.8.21 1.jpg" alt="表情包2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.8.21 2.jpg" alt="表情包3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.8.21 3.jpg" alt="表情包3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.8.21.jpg" alt="表情包3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这是当时你用特效给我做的表情包 真的特别特别特别喜欢 我当时天天用 然后QQ空间用这个文案 你还说怎么有这么贱的人 哈哈哈哈哈哈哈</p>
+            </div>
+        </div>
+
+        <!-- 第15页 -->
+        <div class="page" data-page-id="15">
+            <div class="page-date">2022年08月31日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.7.1 2.jpg" alt="幸福1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.7.1.jpg" alt="幸福2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>暑假的照片我一张都没有啦 我也不知道为什么 反正我记得当时 躺在老家的凉席上 这两张头像也是我挺喜欢的 好多人问我为什么要用这个做头像 哈哈哈哈哈哈 和你约定好会一直送你裙子 要送你好多好多
+                    暑假时一直打电话腻歪 那个暑假很幸福 也很怀念</p>
+            </div>
+        </div>
+
+        <!-- 第16页 -->
+        <div class="page" data-page-id="16">
+            <div class="page-date">2022年09月01日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2022.9.1.jpg" alt="心意">
+            </div>
+            <div class="text-content">
+                <p>你和时娇来我家吹空调 我们拍的！！！！ 喜欢！</p>
+            </div>
+        </div>
+
+        <!-- 第17页 -->
+        <div class="page" data-page-id="17">
+            <div class="page-date">2022年11月03日</div>
+            <div class="image-gallery-multi">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3.jpg" alt="运动会1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3 1.jpg" alt="运动会2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3 4.jpg" alt="运动会3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3 5.jpg" alt="运动会4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3 6.jpg" alt="运动会5">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3 7.jpg" alt="运动会6">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.3 8.jpg" alt="运动会7">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这是运动会 你的芙拉小姐刚到 你说穿出去好张扬 我说很好看呀 我带你下坡和劫婚一样！！！ 可惜我不会拍照 没有拍出好看的照片</p>
+            </div>
+        </div>
+
+        <!-- 第18页 -->
+        <div class="page" data-page-id="18">
+            <div class="page-date">2022年11月20日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.20.jpg" alt="生日1">
+                </div>
+                <div class="image-wrapper" id="videoWrapper17">
+                    <video id="video17" src="img/2022.11.20 1.mp4" loop playsinline preload="metadata"></video>
+                    <div class="play-indicator"></div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2022.11.20 2.jpg" alt="生日2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这个时候我是17岁 也是你和我过的第一个生日 你特意没回家 那个时候广场上正好有夜市 我们到处玩 到处看 你挽着我的手 很幸福 你问我有什么愿望 我说 每个生日都要有你 还有等我18岁的时候把你送给我吧
+                    哈哈哈哈哈哈 (还有 当时我叫了他们和我们一起吃烤肉 他们都说嫂子好！！ 哈哈哈哈哈哈 你事后说太尴尬了 以后再也不来这种活动了)</p>
+            </div>
+        </div>
+
+        <!-- 第19页 -->
+        <div class="page" data-page-id="19">
+            <div class="page-date">2023年01月01日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2023.1.1 2.jpg" alt="勇气">
+            </div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2023.1.1.jpg" alt="勇气">
+            </div>
+            <div class="text-content">
+                <p>新年啦 我完成2021年许下的目标啦 重要的是和你！</p>
+            </div>
+        </div>
+
+        <!-- 第20页 -->
+        <div class="page" data-page-id="20">
+            <div class="page-date">2023年01月18日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2023.1.18.jpg" alt="心跳">
+            </div>
+            <div class="text-content">
+                <p>这个是最好玩的！你爸妈和我爸妈坐一排 后悔没拍张照(我记得演出完我们还去亲亲了 嘿嘿)</p>
+            </div>
+        </div>
+
+        <!-- 第21页 -->
+        <div class="page" data-page-id="21">
+            <div class="page-date">2023年04月15日</div>
+            <div class="image-gallery-video-top">
+                <div class="image-wrapper" id="videoWrapper20">
+                    <video id="video20" src="img/2023.4.15 1.mp4" loop playsinline preload="metadata"></video>
+                    <div class="play-indicator"></div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.4.15.jpg" alt="2023年4月15日1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.4.15 2.jpg" alt="2023年4月15日2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>想过我们能谈一年 没想到这么快！ 我很早之前就开始准备礼物啦 写了一个月的上林赋 可给我累坏了 呜呜呜呜 不过看到你开心的样子 一切都值！！(当时我是6点起床 把大箱子夹在后座上 哼哼 厉害吧！)
+                </p>
+            </div>
+        </div>
+
+        <!-- 第22页 -->
+        <div class="page" data-page-id="22">
+            <div class="page-date">2023年04月21日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.4.21.jpg" alt="东浒游玩1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.4.21 1.jpg" alt="东浒游玩2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.4.21 2.jpg" alt="东浒游玩3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.4.21 3.jpg" alt="东浒游玩4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这是我们学校组织去东浒玩 我们玩了好多项目 哈哈哈哈哈哈</p>
+            </div>
+        </div>
+
+        <!-- 第23页 -->
+        <div class="page" data-page-id="23">
+            <div class="page-date">2023年05月09日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.9.jpg" alt="等胡佳欣修车1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.9 1.jpg" alt="等胡佳欣修车2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.9 2.jpg" alt="等胡佳欣修车3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.9 3.jpg" alt="等胡佳欣修车4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>我也忘记当时去干啥了 好像是等胡佳欣修车吧 然后你让我拍照 那个时候初中刚放学 你说不好意思但是我又拍不好 然后你很气 哈哈哈哈哈哈 就这样啦</p>
+            </div>
+        </div>
+
+        <!-- 第24页 -->
+        <div class="page" data-page-id="24">
+            <div class="page-date">2023年05月19日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.19.jpg" alt="生病出来吃饭1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.19 1.jpg" alt="生病出来吃饭2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.19 2.jpg" alt="生病出来吃饭3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.5.19 3.jpg" alt="生病出来吃饭4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这个时候我生病出来和你吃饭拍的 我觉得特别可爱</p>
+            </div>
+        </div>
+
+        <!-- 第25页 -->
+        <div class="page" data-page-id="25">
+            <div class="page-date">2023年06月20日</div>
+            <div class="image-gallery-multi">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20.jpg" alt="无人售卖店1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20 1.jpg" alt="无人售卖店2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20 2.jpg" alt="无人售卖店3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20 3.jpg" alt="无人售卖店4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20 4.jpg" alt="无人售卖店5">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20 5.jpg" alt="无人售卖店6">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.6.20 6.jpg" alt="无人售卖店7">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>那个时候我们去了一家新开的无人售卖店 我们进去看了看 我偷拍下了这张 然后那一天你还做了一个很丑的橡皮泥头 也给我啦 现在还在我家里 那一天还出了彩虹！！很漂亮！</p>
+            </div>
+        </div>
+
+        <!-- 第26页 -->
+        <div class="page" data-page-id="26">
+            <div class="page-date">2023年07月02日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper" id="videoWrapper26">
+                    <video id="video26" src="img/2023.7.2.mp4" loop playsinline preload="metadata"></video>
+                    <div class="play-indicator"></div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.2.jpg" alt="第一次看电影1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.2 1.jpg" alt="第一次看电影2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.2 2.jpg" alt="第一次看电影3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.2 3.jpg" alt="第一次看电影4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.2 4.jpg" alt="第一次看电影5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>我爬太阳岭的时候我们吵架了 然后哪天下午你就来找我了 这是我们第一次看电影 我们一直牵着手！ 你妹妹也在旁边！</p>
+            </div>
+        </div>
+
+        <!-- 第27页 -->
+        <div class="page" data-page-id="27">
+            <div class="page-date">2023年07月18日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.18.jpg" alt="猪合照1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.18 1.jpg" alt="猪合照2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.7.18 2.jpg" alt="猪合照3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>那个时候很火的猪合照 我也跟风做了一个</p>
+            </div>
+        </div>
+
+        <!-- 第28页 -->
+        <div class="page" data-page-id="28">
+            <div class="page-date">2023年09月07日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.7.jpg" alt="拍照1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.7 1.jpg" alt="拍照2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.7 2.jpg" alt="拍照3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这个时候拍照我的眼睛为什么没有看着你！！ 我是傻子</p>
+            </div>
+        </div>
+
+        <!-- 第29页 -->
+        <div class="page" data-page-id="29">
+            <div class="page-date">2023年09月14日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.14.jpg" alt="偷拍拿快递1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.14 1.jpg" alt="偷拍拿快递2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你拿快递我偷偷拍你 嘻嘻</p>
+            </div>
+        </div>
+
+        <!-- 第30页 -->
+        <div class="page" data-page-id="30">
+            <div class="page-date">2023年09月25日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.25.jpg" alt="奶酪棒大王1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.9.25 1.jpg" alt="奶酪棒大王2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你根本就是个奶酪棒大王</p>
+            </div>
+        </div>
+
+        <!-- 第31页 -->
+        <div class="page" data-page-id="31">
+            <div class="page-date">2023年10月07日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2023.10.7.jpg" alt="陪你去集合">
+            </div>
+            <div class="text-content">
+                <p>你去寝室放东西 陪你去集合！</p>
+            </div>
+        </div>
+
+        <!-- 第32页 -->
+        <div class="page" data-page-id="32">
+            <div class="page-date">2023年10月11日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.10.11.jpg" alt="退款成功1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.10.11 1.jpg" alt="退款成功2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.10.11 2.jpg" alt="退款成功3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.10.11 3.jpg" alt="退款成功4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>在超市买的菠萝蜜是坏的 那个时候我胆子很小 你试着让我去退款 我成功啦 给你带了薯片回来 嘿嘿</p>
+            </div>
+        </div>
+
+        <!-- 第33页 -->
+        <div class="page" data-page-id="33">
+            <div class="page-date">2023年11月01日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.1.jpg" alt="最后一个运动会1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.1 1.jpg" alt="最后一个运动会2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.1 2.jpg" alt="最后一个运动会3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.1 3.jpg" alt="最后一个运动会4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.1 4.jpg" alt="最后一个运动会5">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.1 5.jpg" alt="最后一个运动会6">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>最后一个运动会偷拍你和自拍的你</p>
+            </div>
+        </div>
+
+        <!-- 第34页 -->
+        <div class="page" data-page-id="34">
+            <div class="page-date">2023年11月21日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2023.11.21.jpg" alt="偷拍吃饭的你">
+            </div>
+            <div class="text-content">
+                <p>偷拍吃饭的你</p>
+            </div>
+        </div>
+
+        <!-- 第35页 -->
+        <div class="page" data-page-id="35">
+            <div class="page-date">2023年11月27日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.27.jpg" alt="炫耀新书包1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.27 1.jpg" alt="炫耀新书包2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.27 2.jpg" alt="炫耀新书包3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.27 3.jpg" alt="炫耀新书包4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.27 4.jpg" alt="炫耀新书包5">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.11.27 5.jpg" alt="炫耀新书包6">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你在炫耀你的新书包！！真的好可爱</p>
+            </div>
+        </div>
+
+        <!-- 第36页 -->
+        <div class="page" data-page-id="36">
+            <div class="page-date">2023年12月28日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.12.28.jpg" alt="捏脸照片1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.12.28 1.jpg" alt="捏脸照片2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.12.28 2.jpg" alt="捏脸照片3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.12.28 3.jpg" alt="捏脸照片4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2023.12.28 4.jpg" alt="捏脸照片5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你做了美甲想拍网上那种捏脸的照片 但是我怎么都配合不好？</p>
+            </div>
+        </div>
+
+        <!-- 第37页 -->
+        <div class="page" data-page-id="37">
+            <div class="page-date">2024年01月02日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.2.jpg" alt="元旦晚会1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.2 1.jpg" alt="元旦晚会2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.2 2.jpg" alt="元旦晚会3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.2 3.jpg" alt="元旦晚会4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.2 4.jpg" alt="元旦晚会5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>在高中的最后一个元旦晚会 嘿嘿 你一直让我上去唱歌我都不敢 我现在肯定敢！</p>
+            </div>
+        </div>
+
+        <!-- 第38页 -->
+        <div class="page" data-page-id="38">
+            <div class="page-date">2024年01月06日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.6.jpg" alt="躺在我身上1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.6 1.jpg" alt="躺在我身上2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.6 2.jpg" alt="躺在我身上3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.6 3.jpg" alt="躺在我身上4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.1.6 4.jpg" alt="躺在我身上5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>躺在我身上跟个憨憨一样</p>
+            </div>
+        </div>
+
+        <!-- 第39页 -->
+        <div class="page" data-page-id="39">
+            <div class="page-date">2024年01月26日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2024.1.26.jpg" alt="翻到的照片">
+            </div>
+            <div class="text-content">
+                <p>翻到这个了 顺便拍了张照</p>
+            </div>
+        </div>
+
+        <!-- 第40页 -->
+        <div class="page" data-page-id="40">
+            <div class="page-date">2024年03月10日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper" id="videoWrapper40">
+                    <video id="video40" src="img/2024.3.10.mp4" loop playsinline preload="metadata"></video>
+                    <div class="play-indicator"></div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.10.jpg" alt="手链1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.10 1.jpg" alt="手链2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.10 2.jpg" alt="手链3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你送给我的手链 真的有黄金！可惜我上班的时候搞丢了 非常伤心</p>
+            </div>
+        </div>
+
+        <!-- 第41页 -->
+        <div class="page" data-page-id="41">
+            <div class="page-date">2024年03月14日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.14.jpg" alt="吃粉偷拍1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.14 1.jpg" alt="吃粉偷拍2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.14 2.jpg" alt="吃粉偷拍3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.14 3.jpg" alt="吃粉偷拍4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>我们在店里吃粉的时候你偷拍我(其实是光明正大的拍)</p>
+            </div>
+        </div>
+
+        <!-- 第42页 -->
+        <div class="page" data-page-id="42">
+            <div class="page-date">2024年03月17日</div>
+            <div class="image-wrapper" id="videoWrapper42">
+                <video id="video42" src="img/2024.3.17.mp4" loop playsinline preload="metadata"></video>
+                <div class="play-indicator"></div>
+            </div>
+            <div class="text-content">
+                <p>我们单招我来楼下房间找你 然后我们拍了这个(在时娇面前拍的 哈哈哈哈哈哈哈哈)</p>
+            </div>
+        </div>
+
+        <!-- 第43页 -->
+        <div class="page" data-page-id="43">
+            <div class="page-date">2024年03月26日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.26.jpg" alt="去拍照偷拍1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.3.26 1.jpg" alt="去拍照偷拍2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>去拍照咯 偷偷拍你</p>
+            </div>
+        </div>
+
+        <!-- 第44页 -->
+        <div class="page" data-page-id="44">
+            <div class="page-date">2024年04月03日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.4.3.jpg" alt="去福建打工1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.4.3 1.jpg" alt="去福建打工2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这个时候我要去福建打工咯 特别不舍得你 很想哭(ಥ_ಥ) (其实我们两个都哭了)</p>
+            </div>
+        </div>
+
+        <!-- 第45页 -->
+        <div class="page" data-page-id="45">
+            <div class="page-date">2024年04月15日</div>
+            <div class="image-wrapper" id="videoWrapper45">
+                <video id="video45" src="img/2024.4.15.mp4" loop playsinline preload="metadata"></video>
+                <div class="play-indicator"></div>
+            </div>
+            <div class="text-content">
+                <p>你在上学 我在上班 这个视频都是我上班的时候拍的 两周年也没给你买什么东西 后面没有补上(ಥ_ಥ) 很对不起你</p>
+            </div>
+        </div>
+
+        <!-- 第46页 -->
+        <div class="page" data-page-id="46">
+            <div class="page-date">2024年05月16日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.5.16.jpg" alt="一起做的手链1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.5.16 1.jpg" alt="一起做的手链2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.5.16 2.jpg" alt="一起做的手链3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>回来的时候拍的！！ 很喜欢(这个手链是我们一起做的！！！)</p>
+            </div>
+        </div>
+
+        <!-- 第47页 -->
+        <div class="page" data-page-id="47">
+            <div class="page-date">2024年06月15日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2024.6.15.jpg" alt="给你拿化妆品">
+            </div>
+            <div class="text-content">
+                <p>我明明填的我家的地址 他还是送到温泉那里去了 然后去给你拿了化妆品！</p>
+            </div>
+        </div>
+
+        <!-- 第48页 -->
+        <div class="page" data-page-id="48">
+            <div class="page-date">2024年06月23日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2024.6.23.jpg" alt="可爱的小猫">
+            </div>
+            <div class="text-content">
+                <p>特别可爱的一只小猫!!</p>
+            </div>
+        </div>
+
+        <!-- 第49页 -->
+        <div class="page" data-page-id="49">
+            <div class="page-date">2024年06月27日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2024.6.27.jpg" alt="拿毕业证">
+            </div>
+            <div class="text-content">
+                <p>来拿毕业证的时候拍的</p>
+            </div>
+        </div>
+
+        <!-- 第50页 -->
+        <div class="page" data-page-id="50">
+            <div class="page-date">2024年07月02日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.7.2.jpg" alt="吖滴吖滴1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.7.2 1.jpg" alt="吖滴吖滴2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.7.2 2.jpg" alt="吖滴吖滴3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>吖滴吖滴！！</p>
+            </div>
+        </div>
+
+        <!-- 第51页 -->
+        <div class="page" data-page-id="51">
+            <div class="page-date">2024年07月24日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.7.24.jpg" alt="接你下班买夜宵1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.7.24 1.jpg" alt="接你下班买夜宵2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.7.24 2.jpg" alt="接你下班买夜宵3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这个时候接你下班我在外面逛了一下 你饿了 去夜宵店买吃的 还给我和张海伦买了一份 嘿嘿 特别好吃</p>
+            </div>
+        </div>
+
+        <!-- 第52页 -->
+        <div class="page" data-page-id="52">
+            <div class="page-date">2024年08月08日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.8.jpg" alt="无敌大美侣1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.8 1.jpg" alt="无敌大美侣2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>简直就是个无敌大美侣</p>
+            </div>
+        </div>
+
+        <!-- 第53页 -->
+        <div class="page" data-page-id="53">
+            <div class="page-date">2024年08月26日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.26.jpg" alt="出去吃夜宵1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.26 1.jpg" alt="出去吃夜宵2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.26 2.jpg" alt="出去吃夜宵3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.26 3.jpg" alt="出去吃夜宵4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.26 4.jpg" alt="出去吃夜宵5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>和你出去吃夜宵的时候拍的！</p>
+            </div>
+        </div>
+
+        <!-- 第54页 -->
+        <div class="page" data-page-id="54">
+            <div class="page-date">2024年08月28日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.28.jpg" alt="超级无敌大笨猪1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.28 1.jpg" alt="超级无敌大笨猪2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.28 2.jpg" alt="超级无敌大笨猪3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你给我买的超级无敌大笨猪</p>
+            </div>
+        </div>
+
+        <!-- 第55页 -->
+        <div class="page" data-page-id="55">
+            <div class="page-date">2024年08月29日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.29.jpg" alt="临近开学1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.8.29 1.jpg" alt="临近开学2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>临近开学 你也总是把我照顾的很好</p>
+            </div>
+        </div>
+
+        <!-- 第56页 -->
+        <div class="page" data-page-id="56">
+            <div class="page-date">2024年09月06日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.6.jpg" alt="你给我准备的1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.6 1.jpg" alt="你给我准备的2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.6 2.jpg" alt="你给我准备的3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>全是你给我准备的 很谢谢你 我知道不能说谢谢 但我真的不知道该说什么了 很感动</p>
+            </div>
+        </div>
+
+        <!-- 第57页 -->
+        <div class="page" data-page-id="57">
+            <div class="page-date">2024年09月07日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.7.jpg" alt="开学前最后一次见面1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.7 1.jpg" alt="开学前最后一次见面2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.7 2.jpg" alt="开学前最后一次见面3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.7 3.jpg" alt="开学前最后一次见面4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>开学前的最后一次见面 路上碰到一只小猫 特别粘人 很喜欢你</p>
+            </div>
+        </div>
+
+        <!-- 第58页 -->
+        <div class="page" data-page-id="58">
+            <div class="page-date">2024年09月08日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.8.jpg" alt="第一次到寝室1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.8 1.jpg" alt="第一次到寝室2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.8 2.jpg" alt="第一次到寝室3">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>第一次到寝室的样子</p>
+            </div>
+        </div>
+
+        <!-- 第59页 -->
+        <div class="page" data-page-id="59">
+            <div class="page-date">2024年09月12日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.12.jpg" alt="军训第一天1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.12 1.jpg" alt="军训第一天2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.12 2.jpg" alt="军训第一天3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.12 3.jpg" alt="军训第一天4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.12 4.jpg" alt="军训第一天5">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.12 5.jpg" alt="军训第一天6">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>军训第一天！</p>
+            </div>
+        </div>
+
+        <!-- 第60页 -->
+        <div class="page" data-page-id="60">
+            <div class="page-date">2024年09月28日</div>
+            <div class="image-gallery-two">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.28.jpg" alt="给你带的小礼物1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.28 1.jpg" alt="给你带的小礼物2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>给你带的小礼物 张海伦先带给你咯</p>
+            </div>
+        </div>
+
+        <!-- 第61页 -->
+        <div class="page" data-page-id="61">
+            <div class="page-date">2024年09月30日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.30.jpg" alt="睡着的样子1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.30 1.jpg" alt="睡着的样子2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.30 2.jpg" alt="睡着的样子3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.9.30 3.jpg" alt="睡着的样子4">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>睡着的样子好喜欢</p>
+            </div>
+        </div>
+
+        <!-- 第62页 -->
+        <div class="page" data-page-id="62">
+            <div class="page-date">2024年10月01日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2024.10.1.jpg" alt="见你">
+            </div>
+            <div class="text-content">
+                <p>当时脑子里就一件事 见你</p>
+            </div>
+        </div>
+
+        <!-- 第63页 -->
+        <div class="page" data-page-id="63">
+            <div class="page-date">2024年10月07日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.10.7 1.jpg" alt="拼车1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.10.7 2.jpg" alt="拼车2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.10.7 3.jpg" alt="拼车3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.10.7 4.jpg" alt="拼车4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.10.7 5.jpg" alt="拼车5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>当时因为这个拼车我们焦虑了好久 不过幸好搞到了！还给你拍了几张照片 不过我拍的不好</p>
+            </div>
+        </div>
+
+        <!-- 第64页 -->
+        <div class="page" data-page-id="64">
+            <div class="page-date">2024年10月19日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2024.10.19.jpg" alt="鸡排人">
+            </div>
+            <div class="text-content">
+                <p>鸡排人</p>
+            </div>
+        </div>
+
+        <!-- 第65页 -->
+        <div class="page" data-page-id="65">
+            <div class="page-date">2024年11月12日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.11.12.jpg" alt="夕阳">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.11.12 1.jpg" alt="夕阳1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.11.12 2.jpg" alt="夕阳2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.11.12 3.jpg" alt="夕阳3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.11.12 4.jpg" alt="夕阳4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.11.12 5.jpg" alt="夕阳5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>这天傍晚的夕阳很美 你也是</p>
+            </div>
+        </div>
+
+        <!-- 第66页 -->
+        <div class="page" data-page-id="66">
+            <div class="page-date">2024年12月02日</div>
+            <div class="image-gallery">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.12.2.jpg" alt="织围巾">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.12.2 1.jpg" alt="织围巾1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.12.2 2.jpg" alt="织围巾2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.12.2 3.jpg" alt="织围巾3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.12.2 4.jpg" alt="织围巾4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2024.12.2 5.jpg" alt="织围巾5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>中午休息时间边看动漫边织围巾 和个小宝宝一样可爱</p>
+            </div>
+        </div>
+
+        <!-- 第67页 -->
+        <div class="page" data-page-id="67">
+            <div class="page-date">2025年01月01日</div>
+            <div class="image-gallery-equal">
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.1.1.jpg" alt="新年">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.1.1 1.jpg" alt="新年1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.1.1 2.jpg" alt="新年2">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>又是新的一年啦 很喜欢这组照片！</p>
+            </div>
+        </div>
+
+        <!-- 第68页 -->
+        <div class="page" data-page-id="68">
+            <div class="page-date">2025年01月08日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2025.1.8.jpg" alt="最后一个三位数">
+            </div>
+            <div class="text-content">
+                <p>最后一个三位数</p>
+            </div>
+        </div>
+
+        <!-- 第69页 -->
+        <div class="page" data-page-id="69">
+            <div class="page-date">2025年01月09日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2025.1.9.jpg" alt="第一个四位数">
+            </div>
+            <div class="text-content">
+                <p>第一个四位数！</p>
+            </div>
+        </div>
+
+        <!-- 第70页 -->
+        <div class="page" data-page-id="70">
+            <div class="page-date">2025年01月27日</div>
+            <div class="image-wrapper">
+                <img decoding="async" loading="lazy" src="img/2025.1.27.jpg" alt="红包">
+            </div>
+            <div class="text-content">
+                <p>当时转钱给张美琪让她给我现金 怕我不收红包 我真的是特别特别感动 我还天天在我兄弟们面前炫耀</p>
+            </div>
+        </div>
+
+        <!-- 第71页 -->
+        <div class="page" data-page-id="71">
+            <div class="page-date">2025年02月18日</div>
+            <div class="text-content" style="max-width: 800px; margin: 0 auto;">
+                <p>我们吵架了 就是吵得特别凶 有一个月没有聊天了 因为我个人原因 而且我没有考虑你上班有多累 你当时肯定觉得我特别混蛋吧 我对不起你</p>
+            </div>
+        </div>
+
+        <!-- 第72页 -->
+        <div class="page" data-page-id="72">
+            <div class="page-date">2025年03月15日</div>
+            <div class="text-content" style="max-width: 800px; margin: 0 auto;">
+                <p>你来单招说让我带你逛逛学校 当时很对不起你 是我的问题 当时你已经明确告诉我在哪了 但是我们还是误会了 我是直行的零食很忙 你是左边的 而且当时你很冷 我还一直没有找到 后面风很大 也见上了久违的面
+                    我很想你 但我没有表现出来(当时真是一个混蛋) 后面送你回酒店 还给你买了感冒灵 因为怕你感冒你还要考试 我记得我快要走的时候 你亲了我一下 我一直记得</p>
+            </div>
+        </div>
+
+        <!-- 第73页 -->
+        <div class="page" data-page-id="73">
+            <div class="page-date">2025年04月15日</div>
+            <div class="image-gallery-video-top">
+                <div class="image-wrapper" id="videoWrapper73">
+                    <video preload="metadata" id="video73" src="img/2025.4.15.mp4" loop muted></video>
+                    <div class="play-indicator"></div>
+                    <div class="video-hint">双击播放/暂停</div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.4.15.jpg" alt="三周年">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>了然于心 这是我们的第三年 也是我们的第1096天 和第二年一样没有什么仪式 也没有礼物 甚至这次连朋友圈都没发 你说都是些老图片 下次我们拍了新的再发</p>
+            </div>
+        </div>
+
+        <!-- 第74页 -->
+        <div class="page" data-page-id="74">
+            <div class="page-date">2025年05月18日</div>
+            <div class="image-gallery-multi">
+                <div class="image-wrapper" id="videoWrapper74">
+                    <video preload="metadata" id="video74" src="img/2025.5.18.mp4" loop muted></video>
+                    <div class="play-indicator"></div>
+                    <div class="video-hint">双击播放/暂停</div>
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.5.18 1.jpg" alt="迪士尼回来1">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.5.18 2.jpg" alt="迪士尼回来2">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.5.18 3.jpg" alt="迪士尼回来3">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.5.18 4.jpg" alt="迪士尼回来4">
+                </div>
+                <div class="image-wrapper">
+                    <img decoding="async" loading="lazy" src="img/2025.5.18 5.jpg" alt="迪士尼回来5">
+                </div>
+            </div>
+            <div class="text-content">
+                <p>你在上海迪士尼回来 我们吃了个饭 你还给我拍了很多照片 哈哈哈哈哈哈哈 现在都记忆深刻呢！！</p>
+            </div>
+        </div>
+
+        <!-- 第75页 -->
+        <div class="page" data-page-id="75">
+            <div class="page-date">2025年06月06日</div>
+            <div class="text-content" style="max-width: 800px; margin: 0 auto;">
+                <p>我们吵得最凶的一次 聊了很多 两边都决定分开 说了很多很多原因 可是我真的不想 都怪我这个死要面子的性格 对不起你</p>
+            </div>
+        </div>
+
+        <!-- 第76页 -->
+        <div class="page" data-page-id="76">
+            <div class="page-date">2025年06月09日</div>
+            <div class="text-content" style="max-width: 800px; margin: 0 auto;">
+                <p>我去找你复合 你说不想说我再谈了 我真的很难过 伤心 之后每次想找你的时候 我都会想到这段话 强制自己不去找你(｡•ˇ‸ˇ•｡)</p>
+            </div>
+        </div>
+
+        <!-- 导航按钮 -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" disabled>← </button>
+
+            <!-- 页面进度指示器 -->
+            <div class="page-progress" id="pageProgress">
+                <div class="progress-text">
+                    第 <span id="currentPage">1</span> 页
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+            </div>
+
+            <button class="nav-btn" id="nextBtn"> →</button>
+        </div>
+
+        <!-- 全屏按钮 -->
+        <button class="fullscreen-btn" id="fullscreenBtn" title="全屏">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                    d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+        </button>
+
+        <!-- 音效控制按钮 -->
+        <button class="sound-btn" id="soundBtn" title="音效开关">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+        </button>
+
+        <!-- 页面选择器（开发工具） -->
+        <div class="page-selector" id="pageSelector">
+            <div class="page-selector-title">页面导航</div>
+            <div class="page-dots" id="pageDots">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+
+        <!-- 背景音乐 -->
+        <audio id="bgMusic"></audio>
+
+        <!-- 结尾动画页面 -->
+        <div class="ending-animation" id="endingAnimation">
+            <div class="ending-page" id="endingPage">
+                <!-- 页面内容将通过JavaScript动态克隆 -->
+            </div>
+
+            <!-- 后悔页面 -->
+            <div class="regret-page" id="regretPage">
+                <div id="regretTexts"></div>
+            </div>
+
+            <!-- 我想和你一起页面 -->
+            <div class="together-page" id="togetherPage">
+                <div id="togetherTexts"></div>
+            </div>
+
+            <!-- 喜欢你的全部页面 -->
+            <div class="like-all-page" id="likeAllPage">
+                <div class="like-all-title" id="likeAllTitle"></div>
+                <div id="likeAllTexts"></div>
+            </div>
+
+            <!-- 我会一直陪着你页面 -->
+            <div class="always-with-you-page" id="alwaysWithYouPage">
+                <div class="always-with-you-title" id="alwaysWithYouTitle"></div>
+                <div id="alwaysWithYouTexts"></div>
+            </div>
+
+            <!-- 对不起页面 -->
+            <div class="sorry-page" id="sorryPage">
+                <div id="sorryTexts"></div>
+            </div>
+
+            <div class="final-message" id="finalMessage">
+                <div class="final-chars">
+                    <span class="final-char">我</span>
+                    <span class="final-char">想</span>
+                    <span class="final-char">你</span>
+                    <span class="final-char">了</span>
+                </div>
+                <div class="final-text" id="finalText">
+                    <p class="final-paragraph">(我知道这很土 哈哈哈哈哈哈哈 但是我想弄点不同的嘛 嘻嘻 好啦 回归正题)</p>
+                    <p class="final-paragraph">想记录的肯定不止这短短70页 这三年不止有这些事情发生 有开心的 有难过的 有惊喜 有愤怒 但不管怎么说 我还是很怀念的 嘻嘻</p>
+                      <p class="final-paragraph">我们的三年也肯定不止这些照片 这些是我们一路走过来的部分印记 我想写进去的很多 我想把所有都写进去 可有时候又不知从何写起 </p>
+                    <p class="final-paragraph">今天是我们分开的第142天(不出意外的话你应该是2025.10.25看到的 嘻嘻) 不知不觉都快半年了 在这期间我真的很想你 很想去在你
+                        但我觉得你当时跟我在一起是痛苦的 苦闷的 不快乐的 我就抑制住了</p>
+                    <p class="final-paragraph">但是 我这么多天来 我想了很多 是我的不成熟 胡思乱想 没有考虑你上班的累 只是凭我胡乱猜测 就给你扣上很多帽子 就算再没安全感
+                        也不能这样对喜欢和爱的人</p>
+                    <p class="final-paragraph">暑假很多次做梦都梦到你 醒来后的失落感 我好难承受 放下你好难我想到听不到你的声音 见不到你 我就好难过</p>
+                    <p class="final-paragraph">如同你说过的 我们不知道什么是喜欢 什么是爱 但我只知道 我梦到你醒过来会难过 看到橱窗里的石膏娃娃会恍惚 翻到我们印的手印会想哭
+                        会听你的语音来缓解 但我听着听着就麻木了 我只是知道这些</p>
+                    <p class="final-paragraph">我遵从自己的内心想法 我会一直等你 一直 直到我能真正的放下你 忘记你 或者等到你 倘若真的会有呢</p>
+                    <p class="final-paragraph">我总是看到文案 说人与人之间有过那么一瞬间就够了但我还是想贪心一点 想和你在一起我尊重你的选择 无论你是选择在一起 或者是一个人 我都尊重你
+                    </p>
+                    
+                  
+                    <p class="final-paragraph">那么 你还愿意和我继续我们的第1147天吗 如同我这个网站的名称 是我们的故事 还是我的回忆</p>
+                </div>
+                <div class="choice-buttons" id="choiceButtons">
+                    <button class="choice-btn yes-btn" id="yesBtn">愿意</button>
+                    <button class="choice-btn no-btn" id="noBtn">不愿意</button>
+                </div>
+            </div>
+        </div>
+        <div class="farewell-message" id="farewellMessage">
+            <p class="farewell-text"> 祝你以后健健康康 开开心心的(๑>؂<๑）</p>
+        </div>
+        
+        <!-- 新增最后一次见面的页面 -->
+        <div class="last-meet-page" id="lastMeetPage">
+            <div class="last-meet-title">2025.10.25 这是我最后一次见你</div>
+            <div class="last-meet-gallery" id="lastMeetGallery"></div>
+        </div>
+
+        <div class="concert-memory-page" id="concertMemoryPage">
+            <div class="concert-memory-card">
+                <p>我们最后是演唱会</p>
+                <p>那一天很开心</p>
+                <p>和你一起去做了美甲</p>
+                <p>我们到处逛逛</p>
+                <p>和之前没有分手一样</p>
+                <p>看着你开心的样子我也很开心</p>
+                <p>但是我没有表现出来</p>
+                <p>因为我好像有预感</p>
+                <p>这是我最后一次见你</p>
+                <p>是我们的最后一次</p>
+                <p>你在酒店睡着的时候</p>
+                <p>我和你说了很多很多</p>
+                <p>我不知道你听到没有</p>
+                <p>你很好</p>
+                <p>现在你也谈了新的对象</p>
+                <p>朋友圈QQ小红书全是他</p>
+                <p>看的出来你很幸福</p>
+                <p>祝好</p>
+                <p>拜拜</p>
+                <p>林珍珠</p>
+            </div>
+        </div>
+
+        <div class="goodnight-page" id="goodnightPage">
+            <div class="goodnight-text">我不会忘了你 晚安</div>
+        </div>
+
+        <div class="memory-archive-page" id="memoryArchivePage">
+            <div class="memory-archive-intro" id="memoryArchiveIntro">
+                <span class="memory-title-part memory-fade-part">是我们的故事</span>
+                <span class="memory-title-part memory-fade-part">还是</span>
+                <span class="memory-title-part memory-focus-part">是我的回忆</span>
+            </div>
+            <div class="memory-archive-gallery" id="memoryArchiveGallery"></div>
+            <div class="memory-archive-loader" id="memoryArchiveLoader">继续下滑，回忆会慢慢出现</div>
+        </div>
+
+        <div class="love-message" id="loveMessage">
+            <div class="love-header">
+                <div class="polaroid-decoration" id="polaroidDecoration"></div>
+                <div class="love-content-center">
+                    <p class="love-text" id="loveText"></p>
+                    <p class="gift-text" id="giftText"></p>
+                </div>
+                <div class="scroll-hint">
+                    <span>下滑查看更多回忆</span>
+                    <div class="scroll-arrow">↓</div>
+                </div>
+            </div>
+            <div class="love-media-wall" id="loveMediaWall"></div>
+        </div>
+    </div>
+
+    <!-- 粒子效果容器 -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- 图片/视频放大查看 -->
+    <div class="image-lightbox" id="imageLightbox">
+        <div class="lightbox-close" id="lightboxClose"></div>
+        <img decoding="async" loading="lazy" src="" alt="放大查看" id="lightboxImage">
+        <video src="" loop controls id="lightboxVideo"></video>
+    </div>
+
+    <!-- JavaScript 模块 -->
+    <script src="js/performance.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/preface.js"></script>
+    <script src="js/typewriter.js"></script>
+    <script src="js/particle-text.js"></script>
+    <script src="js/ending.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/cursor-glow.js"></script>
+    <script src="js/video.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script src="js/photo-tones.js"></script>
+    <script src="js/visual-enhancements.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/pin-effect.js"></script>
+    <script src="js/tips.js"></script>
+    <script src="js/scroll-hint.js"></script>
+    <script src="js/polaroid-caption.js"></script>
+    <script src="js/welcome-hearts.js"></script>
+    <!-- 调试导航仅开发时手动开启 -->
+    <script src="js/cinematic.js"></script>
+</body>
+
+</html>
