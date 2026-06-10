@@ -90,7 +90,7 @@ body {
     cursor: pointer;
     transition: all 0.3s ease;
     letter-spacing: 8px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-1);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -98,7 +98,7 @@ body {
 .welcome-btn:hover {
     background: rgba(255, 255, 255, 0.3);
     transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-2);
 }
 
 .welcome-btn:active {
@@ -2945,7 +2945,7 @@ body {
     font-size: 24px;
     font-weight: 500;
     border: 2px solid white;
-    border-radius: 16px;
+    border-radius: var(--radius);
     /* 统一圆角 */
     cursor: pointer;
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -3080,7 +3080,7 @@ body {
     position: absolute;
     background: white;
     padding: 10px 10px 35px 10px;
-    border-radius: 16px;
+    border-radius: var(--radius);
     /* 统一圆角 */
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     /* 统一阴影层级 */
@@ -3209,7 +3209,7 @@ body {
     /* 轻微玻璃效果底色 */
     padding: 15px 15px 50px 15px;
     border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 16px;
+    border-radius: var(--radius);
     /* 统一圆角 */
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
     /* 统一阴影层级 */
