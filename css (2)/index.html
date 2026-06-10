@@ -7,10 +7,15 @@
     <title>是我们的故事 还是我的回忆</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
+    <!-- 生产：合并压缩后的单文件（由 css/style.css + cinematic.css + performance.css + visual-enhancements.css 按序合并压缩生成） -->
+    <!-- 重新生成：在 css/ 目录执行 npx clean-css-cli@5 -O1 style.css cinematic.css performance.css visual-enhancements.css -o bundle.min.css -->
+    <link rel="stylesheet" href="css/bundle.min.css">
+    <!-- 开发调试时可改回下面 4 行（注释掉上面那行）：
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/cinematic.css">
     <link rel="stylesheet" href="css/performance.css">
     <link rel="stylesheet" href="css/visual-enhancements.css">
+    -->
 </head>
 
 <body>
